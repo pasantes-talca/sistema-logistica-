@@ -1,6 +1,5 @@
 from django.conf import settings
 from django.core.mail import EmailMessage
-from django.core.validators import validate_email
 
 from .pdf import generar_pdf_recibo_cambio
 
@@ -9,7 +8,6 @@ def enviar_recibo_cambio_por_email(
     recibo,
     *,
     actualizado=False,
-    destinatarios=None,
 ):
     """
     Genera el PDF del recibo y lo envía
@@ -56,17 +54,18 @@ def enviar_recibo_cambio_por_email(
             f"Concesionario: {concesionario}"
         )
 
-    destinos = destinatarios or [settings.RECIBOS_EMAIL_DESTINO]
-    destinos = list(dict.fromkeys(d.strip().lower() for d in destinos))
-    for destino in destinos:
-        validate_email(destino)
+    destinatario = (
+        settings.RECIBOS_EMAIL_DESTINO
+    )
 
     email = EmailMessage(
         subject=asunto,
         body=mensaje,
         from_email=
             settings.DEFAULT_FROM_EMAIL,
-        to=destinos,
+        to=[
+            destinatario
+        ],
     )
 
     nombre_archivo = (
@@ -81,11 +80,9 @@ def enviar_recibo_cambio_por_email(
         "application/pdf",
     )
 
-    resultado = email.send(
+    email.send(
         fail_silently=False
     )
 
-    if resultado != 1:
-        raise RuntimeError("El servidor de correo no confirmó el envío.")
-    return destinos
+    return resultado
     
