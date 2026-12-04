@@ -1,3 +1,4 @@
+import { leerRespuestaJSON } from "./respuestas";
 import type {
   Empleado,
   Vehiculo,
@@ -331,13 +332,11 @@ export async function iniciarSesion(
     body: JSON.stringify(datos),
   });
 
+  const respuesta = await leerRespuestaJSON<UsuarioActual & { error?: string; detail?: string }>(response);
   if (!response.ok) {
-    const error = await response.json();
-
-    throw new Error(error.error ?? "No se pudo iniciar sesión.");
+    throw new Error(respuesta?.error || respuesta?.detail || "No se pudo iniciar sesión.");
   }
-
-  return response.json();
+  return respuesta;
 }
 
 export async function obtenerUsuarioActual(): Promise<UsuarioActual> {
@@ -349,7 +348,7 @@ export async function obtenerUsuarioActual(): Promise<UsuarioActual> {
     throw new Error("No hay una sesión activa.");
   }
 
-  return response.json();
+  return leerRespuestaJSON<UsuarioActual>(response);
 }
 
 export async function cerrarSesion(): Promise<void> {
