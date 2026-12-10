@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { stockPalletsHref, comprobarAccesoStock } from "../../api/enlacesExternos";
 
 import ThemeToggle from "../ui/ThemeToggle";
 
@@ -853,7 +854,8 @@ export default function AppLayout({
           {puedeVerStock && (
 
             <a
-              href="http://10.242.4.13:8000/"
+              href={stockPalletsHref() || "#"}
+              onClick={comprobarAccesoStock}
               target="_blank"
               rel="noopener noreferrer"
               className="nav-item"

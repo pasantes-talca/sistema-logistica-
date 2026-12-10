@@ -1,3 +1,4 @@
+import { API_URL, fetchAPI, CSRF_COOKIE } from "./transporte";
 export type ProductoOperativo = {
   id: number;
   codigo: string;
@@ -176,7 +177,7 @@ export type LineaCarga = {
   unidades: number;
   solicitado?: number;
 };
-const URL = `${import.meta.env.VITE_API_URL || "http://127.0.0.1:8000/api"}/expedicion/operativa/`;
+const URL = `${API_URL}/expedicion/operativa/`;
 async function request<T>(
   body?: Record<string, unknown>,
   url = URL,
@@ -184,9 +185,9 @@ async function request<T>(
   const csrf = document.cookie
     .split(";")
     .map((c) => c.trim())
-    .find((c) => c.startsWith("csrftoken="))
-    ?.slice(10);
-  const response = await fetch(url, {
+    .find((c) => c.startsWith(`${CSRF_COOKIE}=`))
+    ?.slice(CSRF_COOKIE.length + 1);
+  const response = await fetchAPI(url, {
     method: body ? "POST" : "GET",
     credentials: "include",
     headers: {

@@ -1,4 +1,5 @@
-const base = `${import.meta.env.VITE_API_URL || "http://127.0.0.1:8000/api"}/administracion/`;
+import { API_URL, fetchAPI, CSRF_COOKIE } from "./transporte";
+const base = `${API_URL}/administracion/`;
 export type Modulo = { codigo: string; nombre: string };
 export type Cuenta = {
   id: number;
@@ -58,9 +59,9 @@ export async function respuesta(path: string, method = "GET", data?: unknown) {
   const csrf = document.cookie
     .split(";")
     .map((c) => c.trim())
-    .find((c) => c.startsWith("csrftoken="))
-    ?.slice(10);
-  const response = await fetch(base + path, {
+    .find((c) => c.startsWith(`${CSRF_COOKIE}=`))
+    ?.slice(CSRF_COOKIE.length + 1);
+  const response = await fetchAPI(base + path, {
     method,
     credentials: "include",
     headers: {

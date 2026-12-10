@@ -216,7 +216,7 @@ class AdministracionTests(TestCase):
         response=browser.post("/api/auth/login/",{"username":"administrador","password":PASSWORD},format="json")
         self.assertEqual(response.status_code,200)
         self.assertEqual(browser.post(BASE+"usuarios/",{},format="json").status_code,403)
-        token=browser.cookies['csrftoken'].value
+        token=browser.cookies['talca_logistica_csrftoken'].value
         self.assertEqual(browser.post("/api/auth/logout/",{},format="json",HTTP_X_CSRFTOKEN=token).status_code,200)
         self.assertEqual(browser.get("/api/auth/usuario/").status_code,401)
 

@@ -7,6 +7,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
+    "test:comunicacion": "node --test src/api/transporte.test.mjs src/api/respuestas.test.mjs src/api/enlacesExternos.test.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

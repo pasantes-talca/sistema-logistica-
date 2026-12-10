@@ -1,3 +1,4 @@
+import { API_URL, fetchAPI, CSRF_COOKIE } from "./transporte";
 import { leerRespuestaJSON } from "./respuestas";
 import type {
   Empleado,
@@ -35,16 +36,14 @@ import type {
   EstadisticasControlDiario,
 } from "../types/logistica";
 
-//const API_URL = "http://127.0.0.1:8000/api";
-const API_URL = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000/api";
 
 async function fetchConSesion(url: string, options: RequestInit = {}) {
   const headers = new Headers(options.headers);
-  const token = obtenerCookie("csrftoken");
+  const token = obtenerCookie(CSRF_COOKIE);
   if (token && !["GET", "HEAD", "OPTIONS"].includes(options.method || "GET")) {
     headers.set("X-CSRFToken", token);
   }
-  return fetch(url, { ...options, credentials: "include", headers });
+  return fetchAPI(url, { ...options, credentials: "include", headers });
 }
 
 async function getJson<T>(url: string): Promise<T> {
@@ -84,7 +83,7 @@ export function obtenerReparto(id: number): Promise<Reparto> {
 export async function crearReparto(
   datos: CrearRepartoPayload,
 ): Promise<Reparto> {
-  const csrfToken = obtenerCookie("csrftoken");
+  const csrfToken = obtenerCookie(CSRF_COOKIE);
 
   const response = await fetchConSesion(`${API_URL}/repartos/`, {
     method: "POST",
@@ -365,7 +364,7 @@ export async function cerrarSesion(): Promise<void> {
 export async function preguntarAsistente(
   pregunta: string,
 ): Promise<RespuestaAsistente> {
-  const csrfToken = obtenerCookie("csrftoken");
+  const csrfToken = obtenerCookie(CSRF_COOKIE);
 
   const response = await fetchConSesion(`${API_URL}/asistente/preguntar/`, {
     method: "POST",
@@ -539,7 +538,7 @@ export function obtenerControlKilometraje(
 export async function crearControlKilometraje(
   datos: CrearControlKilometrajePayload,
 ): Promise<ControlKilometraje> {
-  const csrfToken = obtenerCookie("csrftoken");
+  const csrfToken = obtenerCookie(CSRF_COOKIE);
 
   const response = await fetchConSesion(`${API_URL}/kilometrajes/`, {
     method: "POST",
@@ -652,7 +651,7 @@ export async function descargarPlanillaKilometraje(
 }
 
 export async function eliminarControlKilometraje(id: number): Promise<void> {
-  const csrfToken = obtenerCookie("csrftoken");
+  const csrfToken = obtenerCookie(CSRF_COOKIE);
 
   const response = await fetchConSesion(`${API_URL}/kilometrajes/${id}/`, {
     method: "DELETE",
@@ -782,7 +781,7 @@ export async function obtenerControlDiario(id: number): Promise<ControlDiario> {
 export async function crearControlDiario(
   payload: CrearControlDiarioPayload,
 ): Promise<ControlDiario> {
-  const csrfToken = obtenerCookie("csrftoken");
+  const csrfToken = obtenerCookie(CSRF_COOKIE);
 
   const response = await fetchConSesion(`${API_URL}/control-diario/`, {
     method: "POST",
@@ -820,7 +819,7 @@ export async function crearControlDiario(
 }
 
 export async function eliminarControlDiario(id: number): Promise<void> {
-  const csrfToken = obtenerCookie("csrftoken");
+  const csrfToken = obtenerCookie(CSRF_COOKIE);
 
   const response = await fetchConSesion(`${API_URL}/control-diario/${id}/`, {
     method: "DELETE",

@@ -1,3 +1,4 @@
+import { API_URL, fetchAPI, CSRF_COOKIE } from "../api/transporte";
 import { useState } from "react";
 
 import "./ProcesarPlanillasRecargasPage.css";
@@ -54,9 +55,6 @@ type ResultadoProcesamiento = {
 };
 
 
-const API_URL =
-  import.meta.env.VITE_API_URL ||
-  "http://127.0.0.1:8000/api";
 
 
 function obtenerCookie(
@@ -188,11 +186,11 @@ export default function ProcesarPlanillasRecargasPage() {
 
       const csrfToken =
         obtenerCookie(
-          "csrftoken"
+          CSRF_COOKIE
         );
 
       const respuesta =
-        await fetch(
+        await fetchAPI(
           `${API_URL}/planillas-recargas/procesar/`,
           {
             method: "POST",

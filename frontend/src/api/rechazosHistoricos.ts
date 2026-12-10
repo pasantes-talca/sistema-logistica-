@@ -1,3 +1,4 @@
+import { API_URL, fetchAPI } from "./transporte";
 import type { CeldaOriginal } from "../components/historicos/archivoOriginal";
 export type ImportacionRechazos = {
   id: number;
@@ -31,9 +32,9 @@ export type AnexoRechazos = {
   oculta?: boolean;
   filas: CeldaOriginal[][];
 };
-const URL = `${import.meta.env.VITE_API_URL || "http://127.0.0.1:8000/api"}/rechazos/historicos/`;
+const URL = `${API_URL}/rechazos/historicos/`;
 async function leer<T>(path = ""): Promise<T> {
-  const r = await fetch(URL + path, { credentials: "include" });
+  const r = await fetchAPI(URL + path, { credentials: "include" });
   if (!r.ok)
     throw new Error(
       r.status === 401 || r.status === 403

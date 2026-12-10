@@ -1,3 +1,5 @@
+import { API_URL, fetchAPI } from "../api/transporte";
+import { stockPalletsHref, comprobarAccesoStock } from "../api/enlacesExternos";
 import ScrollableChart from "../components/charts/ScrollableChart";
 import ChartCategoryTick from "../components/charts/ChartCategoryTick";
 import { Link } from "react-router-dom";
@@ -38,7 +40,6 @@ import Icon, { type IconName } from "../components/ui/Icon";
 
 import "./PanelPrincipalPage.css";
 
-const API_URL = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000/api";
 
 type ComparisonTrend = "positive" | "negative" | "neutral";
 
@@ -95,7 +96,7 @@ const COLORES_PIE = [
 async function obtenerListaDashboard(
   ruta: string,
 ): Promise<RegistroGenerico[]> {
-  const response = await fetch(`${API_URL}${ruta}`, {
+  const response = await fetchAPI(`${API_URL}${ruta}`, {
     credentials: "include",
   });
 
@@ -1726,7 +1727,8 @@ export default function PanelPrincipalPage() {
                   <UltimaCarga texto="Sistema externo" />
 
                   <a
-                    href="http://10.242.4.13:8000/"
+                    href={stockPalletsHref() || "#"}
+                    onClick={comprobarAccesoStock}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="dashboard-module-enter"

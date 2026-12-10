@@ -108,6 +108,7 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     "corsheaders.middleware.CorsMiddleware",
     "django.middleware.security.SecurityMiddleware",
+    "core.red.SeguridadCookiesLogisticaMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
@@ -290,6 +291,25 @@ SESSION_COOKIE_AGE = (
 )
 
 SESSION_SAVE_EVERY_REQUEST = False
+
+# Aislar sesiones de Logística de otros sistemas en la misma IP (p.ej. RRHH).
+SESSION_COOKIE_NAME = "talca_logistica_sessionid"
+CSRF_COOKIE_NAME = "talca_logistica_csrftoken"
+SESSION_COOKIE_HTTPONLY = True
+CSRF_COOKIE_HTTPONLY = False  # React envía el token por X-CSRFToken.
+SESSION_COOKIE_SAMESITE = "Lax"
+CSRF_COOKIE_SAMESITE = "Lax"
+SESSION_COOKIE_DOMAIN = None
+CSRF_COOKIE_DOMAIN = None
+# En HTTPS el middleware agrega Secure; HTTP sigue disponible solo en la LAN.
+SESSION_COOKIE_SECURE = False
+CSRF_COOKIE_SECURE = False
+# Activar únicamente con Waitress en loopback y deploy/Caddyfile instalado.
+TALCA_BEHIND_PROXY = env.bool("TALCA_BEHIND_PROXY", default=False)
+if TALCA_BEHIND_PROXY:
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_TALCA_FORWARDED_PROTO", "https")
+# No activar redirección global: el acceso LAN HTTP es un requisito explícito.
+SECURE_SSL_REDIRECT = False
 
 
 # ============================================================

@@ -1,3 +1,4 @@
+import { API_URL, fetchAPI, CSRF_COOKIE } from "./transporte";
 import type {
   CatalogosERP,
   ListadoERP,
@@ -5,7 +6,7 @@ import type {
   RecorridoERP,
   UnidadERP,
 } from "../types/repartosErp";
-const BASE = `${import.meta.env.VITE_API_URL || "http://127.0.0.1:8000/api"}/repartos-erp`;
+const BASE = `${API_URL}/repartos-erp`;
 
 async function json<T>(
   path: string,
@@ -15,8 +16,8 @@ async function json<T>(
   const cookie = document.cookie
     .split(";")
     .map((x) => x.trim())
-    .find((x) => x.startsWith("csrftoken="));
-  const response = await fetch(BASE + path, {
+    .find((x) => x.startsWith(`${CSRF_COOKIE}=`));
+  const response = await fetchAPI(BASE + path, {
     method: body === undefined ? "GET" : "POST",
     credentials: "include",
     signal,
@@ -26,7 +27,11 @@ async function json<T>(
         : {
             "Content-Type": "application/json",
             ...(cookie
-              ? { "X-CSRFToken": decodeURIComponent(cookie.slice(10)) }
+              ? {
+                  "X-CSRFToken": decodeURIComponent(
+                    cookie.slice(CSRF_COOKIE.length + 1),
+                  ),
+                }
               : {}),
           },
     body: body === undefined ? undefined : JSON.stringify(body),

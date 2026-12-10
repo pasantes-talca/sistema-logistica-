@@ -90,7 +90,7 @@ class PanelControlTests(TestCase):
     def test_cierra_sesiones_operador_sin_revelar_claves(self):
         browser = APIClient()
         self.assertTrue(browser.login(username="operador", password=PASSWORD))
-        secret = browser.cookies["sessionid"].value
+        secret = browser.cookies["talca_logistica_sessionid"].value
         response = self.client.get(BASE+"sesiones/")
         self.assertNotIn(secret, str(response.data))
         self.assertEqual(self.client.post(BASE+"sesiones/", {"usuario_id": self.operador.pk, "confirmacion": "CERRAR SESIONES", "motivo": "Prueba autorizada"}, format="json").status_code, 200)

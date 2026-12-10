@@ -1,4 +1,4 @@
-const API_URL = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000/api";
+import { API_URL, fetchAPI, CSRF_COOKIE } from "./transporte";
 
 // ============================================================
 // TIPOS
@@ -235,7 +235,7 @@ async function procesarError(response: Response): Promise<never> {
 }
 
 async function getJson<T>(url: string): Promise<T> {
-  const response = await fetch(url, {
+  const response = await fetchAPI(url, {
     credentials: "include",
   });
 
@@ -251,9 +251,9 @@ async function enviarJson<T>(
   method: "POST" | "PUT" | "PATCH",
   datos: unknown,
 ): Promise<T> {
-  const csrfToken = obtenerCookie("csrftoken");
+  const csrfToken = obtenerCookie(CSRF_COOKIE);
 
-  const response = await fetch(url, {
+  const response = await fetchAPI(url, {
     method,
 
     credentials: "include",
