@@ -1,2 +1,0 @@
-# Dependencia del proceso de publicación; no reemplaza requirements.txt del backend.
-waitress>=3.0.2,<4

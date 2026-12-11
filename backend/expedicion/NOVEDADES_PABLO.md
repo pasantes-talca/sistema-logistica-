@@ -88,7 +88,7 @@ operativa durante el desarrollo.
 .venv/Scripts/python.exe -m expedicion.smoke_server
 
 # Otra terminal, desde frontend
-$env:VITE_API_URL='http://127.0.0.1:8765/api'
+$env:TALCA_DEV_API_TARGET='http://127.0.0.1:8765'
 npm.cmd run dev -- --host 127.0.0.1 --port 5175 --strictPort
 node scripts/expedicion-novedades-smoke.cjs
 node --test scripts/consumos-reference.test.mjs scripts/movimientos-reference.test.mjs

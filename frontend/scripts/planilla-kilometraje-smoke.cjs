@@ -1,4 +1,4 @@
-// APIs simuladas; no modifica la BD ni envía correos reales. Vite en 5181 y VITE_API_URL en 8771.
+// Vite 5181; /api simulada en el mismo origen. No accede a datos productivos.
 const {chromium} = require(process.env.PLAYWRIGHT_MODULE || "playwright");
 const assert = require("node:assert/strict");
 const path = require("node:path");
@@ -19,7 +19,7 @@ const fs = require("node:fs");
     let control = null, fallar = true, envios = 0;
     const guardados = [], corregidos = [];
     const total = registros => registros.reduce((s,r)=>s+r.cantidad_viajes*Number(destinos.find(d=>d.id===r.destino).distancia_km),0).toFixed(2);
-    await page.route("http://127.0.0.1:8771/api/**", async r => {
+    await page.route("http://127.0.0.1:5181/api/**", async r => {
       const req = r.request(), p = new URL(req.url()).pathname;
       const headers = {"Access-Control-Allow-Origin":"http://127.0.0.1:5181","Access-Control-Allow-Credentials":"true",
         "Access-Control-Allow-Headers":"Content-Type,X-CSRFToken","Access-Control-Allow-Methods":"GET,POST,PUT,OPTIONS"};

@@ -83,7 +83,7 @@ test("explica HTML y fallos de red sin culpar a las credenciales", async () => {
   globalThis.fetch = async () => {
     throw new TypeError("Failed to fetch");
   };
-  await assert.rejects(fetchAPI("/api/auth/login/"), /proxy del servidor/);
+  await assert.rejects(fetchAPI("/api/auth/login/"), /servidor esté funcionando/);
 });
 test("preserva cancelación y errores JSON 401/403 para la lógica existente", async () => {
   for (const status of [401, 403]) {

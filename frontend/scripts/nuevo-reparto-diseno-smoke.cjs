@@ -28,7 +28,7 @@ const path = require("node:path");
   await page.route("https://fonts.googleapis.com/**", (r) =>
     r.fulfill({ contentType: "text/css", body: "" }),
   );
-  await page.route("http://127.0.0.1:8771/api/**", async (r) => {
+  await page.route("http://127.0.0.1:5181/api/**", async (r) => {
     const headers = {
       "Access-Control-Allow-Origin": "http://127.0.0.1:5181",
       "Access-Control-Allow-Credentials": "true",

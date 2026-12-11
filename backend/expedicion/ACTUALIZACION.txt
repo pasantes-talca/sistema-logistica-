@@ -7,6 +7,9 @@ Las contraseñas de Firebase no se copian ni se almacenan en texto plano.
 
 ACTUALIZAR EL SERVIDOR
 
+Esta sección describe la entrega histórica de Expedición. Para el cambio actual
+de arquitectura seguir deploy/LEEME.txt; no requiere ejecutar migraciones.
+
 1. Realizar el respaldo habitual de PostgreSQL antes de la actualización.
 2. Copiar los cambios del frontend y backend, incluidas TODAS las migraciones
    de backend/expedicion/migrations/0002 a 0009.
@@ -19,9 +22,8 @@ ACTUALIZAR EL SERVIDOR
 
    npm.cmd run build
 
-5. Reiniciar los procesos habituales de Django y frontend. Verificar que
-   VITE_API_URL apunta al backend del servidor antes de compilar. Abrir la
-   dirección del FRONTEND; la raíz del backend Django no sirve la interfaz.
+5. Compilar React y reiniciar ejecutar_logistica.bat según deploy/LEEME.txt.
+   Django sirve la interfaz y /api desde el mismo puerto 8001.
 
 No se aplicaron estas migraciones sobre el PostgreSQL operativo durante el
 desarrollo. Las verificaciones se realizaron en SQLite en memoria.
@@ -66,7 +68,7 @@ El servidor de prueba crea SOLO una base en memoria en 127.0.0.1:8765.
 Usa el usuario ficticio smoke / Smoke-local-123!; nunca es un usuario productivo.
 
 En otra terminal, desde frontend:
-  $env:VITE_API_URL='http://127.0.0.1:8765/api'
+  $env:TALCA_DEV_API_TARGET='http://127.0.0.1:8765'
   npm.cmd run dev -- --host 127.0.0.1 --port 5175 --strictPort
 
 Con Playwright disponible:

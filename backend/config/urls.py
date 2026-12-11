@@ -1,7 +1,7 @@
 
 from django.contrib import admin
 from django.urls import include, path
-from django.urls import path, include
+from core.frontend import frontend, api_not_found
 
 urlpatterns = [
     path("api/administracion/", include("core.administracion_urls")),
@@ -76,4 +76,10 @@ urlpatterns = [
         include("repartos_erp.urls"),
     ),
 
+    # API desconocida jamás debe caer en el HTML de React (incluye POST/DELETE).
+    path("api", api_not_found),
+    path("api/", api_not_found),
+    path("api/<path:path>", api_not_found),
+    path("", frontend),
+    path("<path:path>", frontend),
 ]

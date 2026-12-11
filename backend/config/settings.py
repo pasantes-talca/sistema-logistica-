@@ -20,6 +20,7 @@ import environ
 # ============================================================
 
 BASE_DIR = Path(__file__).resolve().parent.parent
+FRONTEND_DIST = BASE_DIR.parent / "frontend" / "dist"
 
 
 # ============================================================
@@ -304,10 +305,10 @@ CSRF_COOKIE_DOMAIN = None
 # En HTTPS el middleware agrega Secure; HTTP sigue disponible solo en la LAN.
 SESSION_COOKIE_SECURE = False
 CSRF_COOKIE_SECURE = False
-# Activar únicamente con Waitress en loopback y deploy/Caddyfile instalado.
-TALCA_BEHIND_PROXY = env.bool("TALCA_BEHIND_PROXY", default=False)
-if TALCA_BEHIND_PROXY:
-    SECURE_PROXY_SSL_HEADER = ("HTTP_X_TALCA_FORWARDED_PROTO", "https")
+# Waitress valida el peer antes de establecer wsgi.url_scheme.
+# No confiar directamente en cabeceras de clientes LAN ni en la antigua de Caddy.
+SECURE_PROXY_SSL_HEADER = None
+TALCA_TRUSTED_PROXY = env("TALCA_TRUSTED_PROXY", default="127.0.0.1")
 # No activar redirección global: el acceso LAN HTTP es un requisito explícito.
 SECURE_SSL_REDIRECT = False
 

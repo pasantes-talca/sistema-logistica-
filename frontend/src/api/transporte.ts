@@ -47,7 +47,7 @@ export async function fetchAPI(
     if (error instanceof DOMException && error.name === "AbortError")
       throw error;
     throw new Error(
-      "No se pudo conectar con la API de Logística. Verificá el backend y el proxy del servidor.",
+      "No se pudo conectar con la API de Logística. Verificá que el servidor esté funcionando.",
       { cause: error },
     );
   }

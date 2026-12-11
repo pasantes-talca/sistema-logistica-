@@ -1,4 +1,4 @@
-// Solo Vite 5181 con APIs simuladas en 8771. No consulta ni modifica ninguna BD.
+// Vite 5181; /api simulada en el mismo origen. No accede a datos productivos.
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || "playwright");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -25,7 +25,7 @@ const path = require("node:path");
   await page.route("https://fonts.googleapis.com/**", (r) =>
     r.fulfill({ contentType: "text/css", body: "" }),
   );
-  await page.route("http://127.0.0.1:8771/api/**", async (r) => {
+  await page.route("http://127.0.0.1:5181/api/**", async (r) => {
     const headers = {
       "Access-Control-Allow-Origin": "http://127.0.0.1:5181",
       "Access-Control-Allow-Credentials": "true",
